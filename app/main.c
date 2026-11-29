@@ -20,6 +20,8 @@
 #include <syslog.h>
 #include <unistd.h>
 
+#include "param_lines.h"
+
 #define APP_NAME "WireGuard_Server"
 #define APP_DIR "/usr/local/packages/" APP_NAME
 #define SERVICE_BINARY APP_DIR "/lib/" APP_NAME "d"
@@ -272,6 +274,11 @@ static gboolean apply_settings_body(const char *body, GString *failed) {
 
         gchar *name = url_decode(*pair, (gsize)(separator - *pair));
         gchar *value = url_decode(separator + 1, strlen(separator + 1));
+        gchar *clean = param_lines_clean(value);
+        if (clean) {
+            g_free(value);
+            value = clean;
+        }
         Parameter *parameter = find_parameter(name);
         GError *error = NULL;
 
@@ -438,6 +445,7 @@ int main(void) {
         g_clear_error(&error);
         return EXIT_FAILURE;
     }
+    param_lines_watch(parameter_handle);
 
     for (gsize i = 0; i < G_N_ELEMENTS(parameters); i++) {
         load_parameter(&parameters[i]);
