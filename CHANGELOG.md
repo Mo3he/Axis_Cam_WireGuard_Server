@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-11-29
 
+- Update to upstream v0.0.0-20261024220952-b3bc704ef0ee.
 - Enforce the documented limit of 100 peers. Further peers are not added and
   are listed under peer errors, like other invalid peer entries. Before, any
   number was served.
