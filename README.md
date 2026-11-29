@@ -11,6 +11,8 @@ Turns an Axis camera into a [WireGuard](https://www.wireguard.com) VPN server.
 Remote clients connect to the camera and reach the camera itself and,
 optionally, the camera's LAN, with no root, kernel module, or TUN device.
 
+**[Visit the Homepage](https://mo3he.github.io/Axis_Cam_WireGuard_Server/)**
+
 > **Disclaimer:** Independent, community-developed ACAP package. Not an official
 > Axis product and not affiliated with, endorsed by, or supported by Axis
 > Communications AB or the WireGuard project. Use at your own risk.
