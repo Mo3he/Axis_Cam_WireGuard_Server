@@ -18,19 +18,23 @@ WORKDIR /src
 COPY go.mod go.su[m] ./
 RUN go mod download
 COPY daemon ./daemon
+COPY ci/go-notices.sh ./ci/
 RUN if [ "${ARCH}" = "aarch64" ]; then export GOARCH=arm64; else export GOARCH=arm GOARM=7; fi; \
-    GOOS=linux go build -trimpath -ldflags='-s -w' -o /out/service ./daemon
+    GOOS=linux go build -trimpath -ldflags='-s -w' -o /out/service ./daemon && \
+    GOOS=linux sh ci/go-notices.sh "THIRD-PARTY SOFTWARE IN THE WIREGUARD SERVER ACAP" \
+        ./daemon > /out/THIRD_PARTY_LICENSES.txt
 
 FROM ${SDK_REPO}/${SDK}:${SDK_VERSION}-${ARCH}-ubuntu${UBUNTU_VERSION} AS package
 ARG ARCH
 COPY app /opt/app/
 COPY LICENSE /opt/app/LICENSE
 COPY --from=gobuilder /out/service /opt/app/lib/WireGuard_Serverd
+COPY --from=gobuilder /out/THIRD_PARTY_LICENSES.txt /opt/app/THIRD_PARTY_LICENSES.txt
 WORKDIR /opt/app
 RUN sed -i "s/\"BUILDARCH\"/\"${ARCH}\"/" manifest.json && \
     find . -name .DS_Store -delete && \
     chmod 755 lib/WireGuard_Serverd && \
-    . /opt/axis/acapsdk/environment-setup* && acap-build ./
+    . /opt/axis/acapsdk/environment-setup* && acap-build ./ -a THIRD_PARTY_LICENSES.txt
 
 FROM scratch
 COPY --from=package /opt/app/*.eap /
