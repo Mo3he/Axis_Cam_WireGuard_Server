@@ -4,6 +4,9 @@ The WireGuard Server ACAP builds and bundles the following third-party
 components. The ACAP's own packaging and app code is licensed separately (see
 `LICENSE`, BSD 3-Clause).
 
+The package ships the license of every compiled-in Go module in
+`THIRD_PARTY_LICENSES.txt`, generated at build time by `ci/go-notices.sh`.
+
 WireGuard is a registered trademark of Jason A. Donenfeld. This is an
 independent, community project and is not affiliated with, endorsed by, or
 supported by the WireGuard project.
