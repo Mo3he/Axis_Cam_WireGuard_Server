@@ -1,11 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- The package now ships `THIRD_PARTY_LICENSES.txt` with the license of every
-  Go module compiled into the binary (wireguard-go, gVisor and their
-  dependencies), generated at build time.
-
 ## 0.1.1 - 2026-11-29
 
 - Update to upstream v0.0.0-20261024220952-b3bc704ef0ee.
@@ -13,6 +7,9 @@
   are listed under peer errors, like other invalid peer entries. Before, any
   number was served.
 - README: note that NetBird also uses UDP 51820 by default.
+- The package now ships `THIRD_PARTY_LICENSES.txt` with the license of every
+  Go module compiled into the binary (wireguard-go, gVisor and their
+  dependencies), generated at build time.
 
 ## 0.1.0
 
