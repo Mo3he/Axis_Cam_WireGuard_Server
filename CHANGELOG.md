@@ -1,14 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-11-29
 
 - Settings can no longer hold a line break, whoever set it (settings page,
   API or `param.cgi`): the app removes it within 30 s. AXIS OS cannot read a
   line break back from a setting, so the next install or upgrade failed,
   AXIS OS removed the app, and installing it again could fail the same way.
-
-## 0.1.1 - 2026-11-29
-
 - Update to upstream v0.0.0-20261024220952-b3bc704ef0ee.
 - Enforce the documented limit of 100 peers. Further peers are not added and
   are listed under peer errors, like other invalid peer entries. Before, any
