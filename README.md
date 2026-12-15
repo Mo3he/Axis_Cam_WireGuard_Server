@@ -166,9 +166,9 @@ from a kernel WireGuard server:
 - **Bounded per-connection buffering:** each TCP connection towards a peer
   keeps at most 512 KiB in flight, which keeps memory use low on the camera and
   still allows roughly 80 Mbit/s per connection at 50 ms round-trip time.
-- **Detected once per start:** the camera's LAN address and the `lan` subnet are
-  read when the server starts, so restart the app after changing the camera's
-  IP address.
+- **Detected once per start:** the `lan` subnet is read when the server starts,
+  so restart the app after changing the camera's IP address. The camera's LAN
+  address for traffic to the server tunnel IP is looked up again each time.
 
 ### Roadmap
 
@@ -194,12 +194,6 @@ sh tests/run.sh
 The tests include end-to-end runs that start the server and real WireGuard
 clients over loopback, then check camera access, LAN gateway TCP and UDP,
 access denial, peer-to-peer relaying, and ping handling.
-
-### CI
-
-Every push builds both architectures, runs the tests, and uploads the packages
-as workflow artifacts. Pushing a `v*` tag creates a release with the packages
-attached.
 
 ## Links
 
