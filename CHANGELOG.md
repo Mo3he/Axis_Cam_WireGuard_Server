@@ -9,6 +9,9 @@
   The camera's own API can still be misused this way, which Axis
   [can't change](https://www.axis.com/files/faq/Advisory_Cross-Site_Request_Forgery.pdf):
   don't open other websites while logged in as an administrator.
+- A setting changed through the camera's own API (`param.cgi`) in the moment the
+  app starts is now used about 5 seconds later. Before, the app could miss it
+  and work with the old value until its next restart.
 
 ## 0.1.1 - 2026-11-29
 
