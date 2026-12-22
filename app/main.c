@@ -382,8 +382,7 @@ static gboolean on_settings_request(GSocketService *service, GSocketConnection *
 
         if (is_post && !has_action_header(buffer, (gsize)header_length)) {
             syslog(LOG_WARNING, "rejected POST without %s header", ACTION_HEADER);
-            send_response(out, "403 Forbidden", "application/json",
-                          "{\"error\":\"missing " ACTION_HEADER " header\"}");
+            send_response(out, "403 Forbidden", "application/json", "{\"error\":\"missing " ACTION_HEADER " header\"}");
         } else if (is_get && is_settings) {
             gchar *json = settings_json();
             send_response(out, "200 OK", "application/json", json);
