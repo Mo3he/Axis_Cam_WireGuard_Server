@@ -73,6 +73,10 @@ A camera behind carrier-grade NAT (CGNAT) cannot accept incoming connections;
 use a VPN client app such as the WireGuard VPN, Tailscale, or NetBird ACAP
 instead.
 
+The settings page tells when there is a newer version. For that, the browser that
+shows the page (not the camera) asks GitHub for the newest release, at most once a day
+and when you press *Check for updates*.
+
 ## Configuration
 
 1. Enter the **Public endpoint**: the public IP or DNS name and port of your
