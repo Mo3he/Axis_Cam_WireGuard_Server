@@ -3,6 +3,8 @@
 ## 0.1.2 - 2026-12-22
 
 - Changes to the app; still upstream v0.0.0-20261024220952-b3bc704ef0ee.
+- **Security:** update `golang.org/x/net` to 0.65.0 and build with Go 1.27.5, against
+  requests that keep the processor busy (GO-2026-7051, GO-2026-7052).
 - **Security:** another website could change the app's settings through the
   browser of somebody who was logged in to the camera. Changes now need the
   header `X-WireGuard-Server-Action`, which other websites can't send. Scripts that change
