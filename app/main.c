@@ -307,6 +307,21 @@ static gboolean apply_settings_body(const char *body, GString *failed) {
     return changed;
 }
 
+/* Required on every POST. HTML forms cannot set custom headers, and a
+ * cross-origin fetch that does needs a CORS preflight, which the camera's web
+ * server rejects, so other sites cannot change settings with an admin's
+ * session. */
+#define ACTION_HEADER "X-WireGuard-Server-Action"
+
+static gboolean has_action_header(const char *headers, gsize length) {
+    gchar *lower = g_ascii_strdown(headers, (gssize)length);
+    gchar *wanted = g_ascii_strdown("\r\n" ACTION_HEADER ":", -1);
+    gboolean found = strstr(lower, wanted) != NULL;
+    g_free(wanted);
+    g_free(lower);
+    return found;
+}
+
 static void send_response(GOutputStream *out, const char *status, const char *content_type, const char *body) {
     gchar *response = g_strdup_printf("HTTP/1.1 %s\r\n"
                                       "Content-Type: %s\r\n"
@@ -365,7 +380,11 @@ static gboolean on_settings_request(GSocketService *service, GSocketConnection *
         gchar *request_line = g_strndup(buffer, (gsize)(line_end - buffer));
         gboolean is_settings = strstr(request_line, "settings") != NULL;
 
-        if (is_get && is_settings) {
+        if (is_post && !has_action_header(buffer, (gsize)header_length)) {
+            syslog(LOG_WARNING, "rejected POST without %s header", ACTION_HEADER);
+            send_response(out, "403 Forbidden", "application/json",
+                          "{\"error\":\"missing " ACTION_HEADER " header\"}");
+        } else if (is_get && is_settings) {
             gchar *json = settings_json();
             send_response(out, "200 OK", "application/json", json);
             g_free(json);

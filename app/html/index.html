@@ -422,7 +422,7 @@
           const response = await fetch("api/settings", {
             method: "POST",
             credentials: "same-origin",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            headers: { "Content-Type": "application/x-www-form-urlencoded", "X-WireGuard-Server-Action": "save" },
             body,
           });
           if (response.ok) return;
