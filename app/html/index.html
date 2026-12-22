@@ -182,8 +182,8 @@
       }
 
       // ── settings transport ────────────────────────────────────────────────
-      // Prefer the app's endpoint: param.cgi is missing on recorders/access controllers and puts
-      // secrets in the query string. It remains the fallback if the app endpoint fails.
+      // Prefer the app's endpoint: param.cgi is missing on recorders/access controllers.
+      // It remains the fallback if the app endpoint fails.
       async function readSettings() {
         try {
           const response = await fetch("api/settings", { credentials: "same-origin", cache: "no-store" });
@@ -228,9 +228,14 @@
         const query = Object.entries(values)
           .map(([name, value]) => `root.${APP}.${name}=${encodeURIComponent(value)}`)
           .join("&");
-        const response = await fetch(`${PARAM_CGI}?action=update&${query}`, { credentials: "same-origin" });
+        const response = await fetch(PARAM_CGI, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `action=update&${query}`,
+        });
         const text = await response.text();
-        if (!response.ok || !/ok/i.test(text)) throw new Error("could not write settings");
+        if (!response.ok || !/^OK/.test(text.trim())) throw new Error("could not write settings");
       }
 
       // ── IPv4 helpers ──────────────────────────────────────────────────────
