@@ -24,6 +24,8 @@
 - The menu can be reduced to its icons, with the button at the left of the header.
 - When the app does not answer, settings (also a private key) go to the camera's own API
   in the body of the request, not in the address, so they can't end up in logs.
+- Asked to stop while it was still starting, as right after an update, the app
+  could miss that and stop only after up to 90 seconds. It now stops at once.
 
 ## 0.1.1 - 2026-11-29
 
