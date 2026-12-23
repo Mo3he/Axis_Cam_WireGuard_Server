@@ -31,6 +31,13 @@ COPY LICENSE /opt/app/LICENSE
 COPY --from=gobuilder /out/service /opt/app/lib/WireGuard_Serverd
 COPY --from=gobuilder /out/THIRD_PARTY_LICENSES.txt /opt/app/THIRD_PARTY_LICENSES.txt
 WORKDIR /opt/app
+# AXIS OS sends no caching rules with the .js and .css files, so after an update a
+# browser could go on using those of the version before. The pages therefore ask
+# for them with a fingerprint of the page files behind the name.
+RUN v=$(find /opt/app/html -type f | LC_ALL=C sort | xargs cat | md5sum | cut -c1-8) && \
+    find /opt/app/html -name '*.html' -exec sed -i -E "s/((href|src)=\"[^\":?#]+\.(js|css))\"/\1?v=$v\"/g" {} + && \
+    grep -rqF "?v=$v" /opt/app/html
+
 RUN sed -i "s/\"BUILDARCH\"/\"$ARCH\"/" manifest.json && \
     find . -name .DS_Store -delete && \
     # The camera shows only the package's LICENSE, so the third-party
