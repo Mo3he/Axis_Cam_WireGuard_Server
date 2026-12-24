@@ -130,7 +130,9 @@ func newGateway(server netip.Prefix, mtu int, peerToPeer bool, pol *policy, dial
 	udpFwd := udp.NewForwarder(g.stack, g.handleUDP)
 	g.stack.SetTransportProtocolHandler(udp.ProtocolNumber, udpFwd.HandlePacket)
 
-	g.events <- tun.EventUp
+	// No tun.EventUp: the WireGuard library would then open the port at the same
+	// time as start() does. When its try failed first, it forgot the port, and
+	// start() got any free one: "running", but not on the port that was set.
 	return g, nil
 }
 

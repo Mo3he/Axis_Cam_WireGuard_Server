@@ -26,6 +26,9 @@
   in the body of the request, not in the address, so they can't end up in logs.
 - Asked to stop while it was still starting, as right after an update, the app
   could miss that and stop only after up to 90 seconds. It now stops at once.
+- With a port that the server can't use (in use by another app, or below 1024), the page could now and
+  then say that the server runs, while it listened on some other port and no client could connect.
+  It now always shows the error.
 - After an update, the browser fetches the page's new style and script files by itself.
   Before, it could go on using the old ones, and the page looked wrong until a forced refresh.
 
